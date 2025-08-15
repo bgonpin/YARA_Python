@@ -7,6 +7,7 @@ import pymongo
 MONGO_URI = "mongodb://localhost:27017"  # URI de conexión a MongoDB
 DB_NAME = "memes"  # Nombre de la base de datos
 COLLECTION_NAME = "metadata"  # Nombre de la colección
+RUTA_REGLAS = "./reglas"  # Ruta donde se encuentran las reglas YARA
 
 def obtener_archivosde_mongodb():
     listado_archivos = []
@@ -74,7 +75,7 @@ if __name__ == "__main__":
     archivos_a_escanear = obtener_archivosde_mongodb()
     for archivo_a_escanear in archivos_a_escanear:
         print(f"Escaneando archivo: {archivo_a_escanear}")
-        rules_files = obtener_lista_reglas_yara("/mnt/local/4tb/CIBERSEGURIDAD/YARA/CODIGO/DETECTOR/reglas")
+        rules_files = obtener_lista_reglas_yara(RUTA_REGLAS)
         for rule in rules_files:
             #print(f"Escaneando {archivo_a_escanear} con reglas {rule}")
             results = scan_file_with_yara(archivo_a_escanear, rule)

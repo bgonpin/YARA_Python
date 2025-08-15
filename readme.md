@@ -51,7 +51,7 @@ El script espera que los documentos en MongoDB tengan la siguiente estructura:
 
 Por defecto, el script busca las reglas YARA en:
 ```
-/mnt/local/4tb/CIBERSEGURIDAD/YARA/CODIGO/DETECTOR/reglas
+RUTA_REGLAS
 ```
 
 Asegúrate de modificar esta ruta en la función `obtener_lista_reglas_yara()` según tu configuración.
